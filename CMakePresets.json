@@ -1,0 +1,27 @@
+{
+    "version": 8,
+    "configurePresets": [
+        {
+            "name": "gcc_debug",
+            "displayName": "GCC 11.4.0 x86_64-linux-gnu",
+            "description": "Using compilers: C = /usr/bin/gcc, CXX = /usr/bin/g++",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+                "CMAKE_C_COMPILER": "/usr/bin/gcc",
+                "CMAKE_CXX_COMPILER": "/usr/bin/g++",
+                "CMAKE_C_FLAGS": "-Wall -Wextra -Werror -fsanitize=address,undefined,leak -pedantic",
+                "CMAKE_CXX_FLAGS": "-Wall -Wextra -Werror -fsanitize=address,undefined,leak -pedantic",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "gcc_test",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "gcc_debug"
+        }
+    ]
+}
